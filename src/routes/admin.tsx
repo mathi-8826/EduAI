@@ -131,7 +131,7 @@ function AdminPage() {
         prev
           ? prev.map((s) =>
               s.id === student.id
-                ? { ...s, tests_taken: 0, avg_score: 0, coding_attempts: 0, coding_solved: 0 }
+                ? { ...s, tests_taken: 0, avg_score: 0 }
                 : s,
             )
           : prev,
@@ -269,7 +269,6 @@ function AdminPage() {
                       <th className="py-2 pr-4 font-medium">Year</th>
                       <th className="py-2 pr-4 font-medium">Tests</th>
                       <th className="py-2 pr-4 font-medium">Avg Score</th>
-                      <th className="py-2 pr-4 font-medium">Coding</th>
                       <th className="py-2 font-medium">Joined</th>
                       <th className="py-2 pl-4 font-medium text-right">Actions</th>
                     </tr>
@@ -284,9 +283,6 @@ function AdminPage() {
                         <td className="py-3 pr-4">{s.year}</td>
                         <td className="py-3 pr-4">{s.tests_taken}</td>
                         <td className="py-3 pr-4">{s.avg_score}%</td>
-                        <td className="py-3 pr-4">
-                          {s.coding_solved}/{s.coding_attempts}
-                        </td>
                         <td className="py-3 text-muted-foreground">
                           {new Date(s.created_at).toLocaleDateString()}
                         </td>

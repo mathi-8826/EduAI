@@ -14,6 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_profiles: {
+        Row: {
+          id: string
+          email: string
+          full_name: string
+          role: string
+          is_active: boolean
+          created_at: string
+        }
+        Insert: {
+          id: string
+          email?: string
+          full_name?: string
+          role?: string
+          is_active?: boolean
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          email?: string
+          full_name?: string
+          role?: string
+          is_active?: boolean
+          created_at?: string
+        }
+        Relationships: []
+      }
       ai_feedback: {
         Row: {
           created_at: string
@@ -233,176 +260,6 @@ export type Database = {
             referencedColumns: ["id"]
           }
         ]
-      }
-      coding_questions: {
-        Row: {
-          id: string
-          user_id: string
-          title: string
-          description: string
-          input_format: string | null
-          output_format: string | null
-          constraints: string | null
-          examples: Json
-          topic: string
-          subtopic: string | null
-          difficulty: string
-          language: string
-          starter_code: string | Json | null
-          test_cases: Json
-          hints: Json
-          created_at: string
-        }
-        Insert: {
-          id?: string
-          user_id: string
-          title: string
-          description: string
-          input_format?: string | null
-          output_format?: string | null
-          constraints?: string | null
-          examples?: Json
-          topic: string
-          subtopic?: string | null
-          difficulty: string
-          language: string
-          starter_code?: string | Json | null
-          test_cases: Json
-          hints: Json
-          created_at?: string
-        }
-        Update: {
-          id?: string
-          user_id?: string
-          title?: string
-          description?: string
-          input_format?: string | null
-          output_format?: string | null
-          constraints?: string | null
-          examples?: Json
-          topic?: string
-          subtopic?: string | null
-          difficulty?: string
-          language?: string
-          starter_code?: string | Json | null
-          test_cases?: Json
-          hints?: Json
-          created_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "coding_questions_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          }
-        ]
-      }
-      coding_submissions: {
-        Row: {
-          id: string
-          question_id: string
-          user_id: string
-          language: string
-          code: string
-          passed_test_cases: number
-          total_test_cases: number
-          score: number
-          status: string
-          execution_time: number | null
-          created_at: string
-        }
-        Insert: {
-          id?: string
-          question_id: string
-          user_id: string
-          language: string
-          code: string
-          passed_test_cases?: number
-          total_test_cases: number
-          score?: number
-          status: string
-          execution_time?: number | null
-          created_at?: string
-        }
-        Update: {
-          id?: string
-          question_id?: string
-          user_id?: string
-          language?: string
-          code?: string
-          passed_test_cases?: number
-          total_test_cases?: number
-          score?: number
-          status?: string
-          execution_time?: number | null
-          created_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "coding_submissions_question_id_fkey"
-            columns: ["question_id"]
-            isOneToOne: false
-            referencedRelation: "coding_questions"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "coding_submissions_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          }
-        ]
-      }
-      login_streaks: {
-        Row: {
-          user_id: string
-          current_streak: number
-          longest_streak: number
-          last_login_date: string | null
-          updated_at: string
-        }
-        Insert: {
-          user_id: string
-          current_streak?: number
-          longest_streak?: number
-          last_login_date?: string | null
-          updated_at?: string
-        }
-        Update: {
-          user_id?: string
-          current_streak?: number
-          longest_streak?: number
-          last_login_date?: string | null
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      user_badges: {
-        Row: {
-          id: string
-          user_id: string
-          badge_type: string
-          badge_level: string
-          achieved_at: string
-        }
-        Insert: {
-          id?: string
-          user_id: string
-          badge_type?: string
-          badge_level: string
-          achieved_at?: string
-        }
-        Update: {
-          id?: string
-          user_id?: string
-          badge_type?: string
-          badge_level?: string
-          achieved_at?: string
-        }
-        Relationships: []
       }
       profiles: {
         Row: {
@@ -683,18 +540,6 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "user"
-      coding_topic:
-        | "arrays"
-        | "strings"
-        | "linked_list"
-        | "trees"
-        | "graphs"
-        | "stack"
-        | "queue"
-        | "binary_search"
-        | "sorting"
-        | "dp"
-        | "sql"
       difficulty: "easy" | "medium" | "hard"
       vqr_category: "quantitative" | "reasoning" | "verbal"
     }
@@ -825,19 +670,6 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "user"],
-      coding_topic: [
-        "arrays",
-        "strings",
-        "linked_list",
-        "trees",
-        "graphs",
-        "stack",
-        "queue",
-        "binary_search",
-        "sorting",
-        "dp",
-        "sql",
-      ],
       difficulty: ["easy", "medium", "hard"],
       vqr_category: ["quantitative", "reasoning", "verbal"],
     },

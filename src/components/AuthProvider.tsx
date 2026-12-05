@@ -26,27 +26,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState<boolean>(true);
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
 
-  // Clean OAuth hash/query tokens from browser URL after session establishment
-  const cleanOAuthUrl = () => {
-    if (typeof window === "undefined") return;
-    const hash = window.location.hash;
-    const search = window.location.search;
-
-    const hasHashTokens =
-      hash &&
-      (hash.includes("access_token=") ||
-        hash.includes("error=") ||
-        hash.includes("refresh_token=") ||
-        hash.includes("token_type="));
-
-    const hasSearchCode = search && (search.includes("code=") || search.includes("error="));
-
-    if (hasHashTokens || hasSearchCode) {
-      const cleanUrl = window.location.pathname;
-      window.history.replaceState(null, "", cleanUrl);
-    }
-  };
-
   const checkAdminStatus = async (userId: string) => {
     try {
       const { data: adminRow } = await supabase
@@ -69,7 +48,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(currentSession.user);
       const admin = await checkAdminStatus(currentSession.user.id);
       setIsAdmin(admin);
-      cleanOAuthUrl();
     } else {
       setSession(null);
       setUser(null);
@@ -93,7 +71,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     });
 
-    // 2. Single global auth state change listener (OAuth redirect, sign in/out)
+    // 2. Single global auth state change listener (sign in, sign out, token refresh)
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, currentSession) => {

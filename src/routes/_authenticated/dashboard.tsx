@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Brain, Code2, LogOut, Sparkles, Flame, User as UserIcon, LineChart as LineChartIcon, ChevronDown, ChevronUp, Award } from "lucide-react";
+import { Brain, LogOut, Sparkles, Flame, User as UserIcon, LineChart as LineChartIcon, ChevronDown, ChevronUp, Award } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
       { title: "Dashboard — EduAI" },
-      { name: "description", content: "Your EduAI hub: keep your streak alive and jump into VQR tests, coding practice and AI interviews." },
+      { name: "description", content: "Your EduAI hub: keep your streak alive and jump into VQR tests and AI interviews." },
       { property: "og:title", content: "Dashboard — EduAI" },
       { property: "og:description", content: "Keep your practice streak and start your next EduAI session." },
       { property: "og:type", content: "website" },
@@ -49,7 +49,7 @@ function computeStreak(dates: string[]) {
   return streak;
 }
 
-type RecentTest = { id: string; label: string; kind: "VQR" | "Coding"; pct: number; date: string };
+type RecentTest = { id: string; label: string; kind: "VQR"; pct: number; date: string };
 type Point = { label: string; pct: number };
 
 function Dashboard() {
@@ -59,7 +59,6 @@ function Dashboard() {
   const [activeToday, setActiveToday] = useState(false);
   const [recent, setRecent] = useState<RecentTest[]>([]);
   const [vqrTrend, setVqrTrend] = useState<Point[]>([]);
-  const [codingTrend, setCodingTrend] = useState<Point[]>([]);
   const [showCharts, setShowCharts] = useState(false);
   const motivation = MOTIVATIONS[new Date().getDate() % MOTIVATIONS.length];
 
@@ -67,17 +66,11 @@ function Dashboard() {
     (async () => {
       const { data: user } = await supabase.auth.getUser();
       if (!user.user) return;
-      const [{ data: p }, { data: r }, { data: c }] = await Promise.all([
+      const [{ data: p }, { data: r }] = await Promise.all([
         supabase.from("profiles").select("full_name").eq("id", user.user.id).maybeSingle(),
         supabase
           .from("vqr_results")
           .select("id, score, total, created_at, vqr_tests(title)")
-          .order("created_at", { ascending: false })
-          .limit(200),
-        supabase
-          .from("coding_submissions")
-          .select("id, score, passed_test_cases, total_test_cases, created_at, coding_questions(title)")
-          .eq("user_id", user.user.id)
           .order("created_at", { ascending: false })
           .limit(200),
       ]);
@@ -86,11 +79,8 @@ function Dashboard() {
       const vqrRows = (r ?? []) as {
         id: string; score: number; total: number; created_at: string; vqr_tests: { title: string } | null;
       }[];
-      const codingRows = (c ?? []) as {
-        id: string; score: number; passed_test_cases: number; total_test_cases: number; created_at: string; coding_questions: { title: string } | null;
-      }[];
 
-      const dates = [...vqrRows.map((x) => x.created_at), ...codingRows.map((x) => x.created_at)];
+      const dates = vqrRows.map((x) => x.created_at);
       setStreak(computeStreak(dates));
       setActiveToday(dates.some((d) => dayKey(new Date(d)) === dayKey(new Date())));
 
@@ -101,24 +91,14 @@ function Dashboard() {
         pct: x.total ? Math.round((x.score / x.total) * 100) : 0,
         date: x.created_at,
       }));
-      const codingTests: RecentTest[] = codingRows.map((x) => ({
-        id: x.id,
-        label: x.coding_questions?.title ?? "Coding Challenge",
-        kind: "Coding",
-        pct: x.score ?? (x.total_test_cases ? Math.round((x.passed_test_cases / x.total_test_cases) * 100) : 0),
-        date: x.created_at,
-      }));
 
       setRecent(
-        [...vqrTests, ...codingTests]
+        vqrTests
           .sort((a, b) => +new Date(b.date) - +new Date(a.date))
           .slice(0, 8),
       );
       setVqrTrend(
         vqrTests.slice(0, 10).reverse().map((t, i) => ({ label: `#${i + 1}`, pct: t.pct })),
-      );
-      setCodingTrend(
-        codingTests.slice(0, 10).reverse().map((t, i) => ({ label: `#${i + 1}`, pct: t.pct })),
       );
     })();
   }, []);
@@ -143,7 +123,6 @@ function Dashboard() {
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
             <Link to="/dashboard" className="text-foreground">Dashboard</Link>
             <Link to="/vqr" className="text-muted-foreground hover:text-foreground">VQR Tests</Link>
-            <Link to="/coding" className="text-muted-foreground hover:text-foreground">Coding</Link>
             <Link to="/ai-interview" className="text-muted-foreground hover:text-foreground">AI Interview</Link>
           </nav>
           <div className="flex items-center gap-2">
@@ -173,9 +152,8 @@ function Dashboard() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="grid md:grid-cols-2 gap-4">
           <ActionCard to="/vqr" icon={Brain} title="Start VQR Test" desc="Aptitude — quant, reasoning, verbal" />
-          <ActionCard to="/coding" icon={Code2} title="Coding Practice" desc="LeetCode-style problems" />
           <ActionCard to="/ai-interview" icon={Sparkles} title="AI Interview" desc="Technical + HR Interview. Practice with AI feedback" />
         </div>
 
@@ -217,9 +195,8 @@ function Dashboard() {
           </button>
 
           {showCharts && (
-            <div className="grid lg:grid-cols-2 gap-4 mt-5">
+            <div className="mt-5">
               <TrendChart title="VQR Score Trend" data={vqrTrend} color="var(--color-primary)" />
-              <TrendChart title="Coding Score Trend" data={codingTrend} color="var(--color-accent, var(--color-primary))" />
             </div>
           )}
         </section>

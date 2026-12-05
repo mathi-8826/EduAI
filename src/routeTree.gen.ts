@@ -19,8 +19,6 @@ import { Route as AuthenticatedBadgesRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedInterviewRouteImport } from './routes/_authenticated/interview'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
-import { Route as AuthenticatedCodingIndexRouteImport } from './routes/_authenticated/coding.index'
-import { Route as AuthenticatedCodingSlugRouteImport } from './routes/_authenticated/coding.$slug'
 import { Route as AuthenticatedVqrIndexRouteImport } from './routes/_authenticated/vqr.index'
 import { Route as AuthenticatedVqrResultResultIdRouteImport } from './routes/_authenticated/vqr.result.$resultId'
 import { Route as AuthenticatedVqrTestTestIdRouteImport } from './routes/_authenticated/vqr.test.$testId'
@@ -75,17 +73,6 @@ const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedCodingIndexRoute =
-  AuthenticatedCodingIndexRouteImport.update({
-    id: '/coding/',
-    path: '/coding/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedCodingSlugRoute = AuthenticatedCodingSlugRouteImport.update({
-  id: '/coding/$slug',
-  path: '/coding/$slug',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedVqrIndexRoute = AuthenticatedVqrIndexRouteImport.update({
   id: '/vqr/',
   path: '/vqr/',
@@ -114,8 +101,6 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/interview': typeof AuthenticatedInterviewRoute
   '/profile': typeof AuthenticatedProfileRoute
-  '/coding/$slug': typeof AuthenticatedCodingSlugRoute
-  '/coding/': typeof AuthenticatedCodingIndexRoute
   '/vqr/': typeof AuthenticatedVqrIndexRoute
   '/vqr/result/$resultId': typeof AuthenticatedVqrResultResultIdRoute
   '/vqr/test/$testId': typeof AuthenticatedVqrTestTestIdRoute
@@ -130,8 +115,6 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/interview': typeof AuthenticatedInterviewRoute
   '/profile': typeof AuthenticatedProfileRoute
-  '/coding/$slug': typeof AuthenticatedCodingSlugRoute
-  '/coding': typeof AuthenticatedCodingIndexRoute
   '/vqr': typeof AuthenticatedVqrIndexRoute
   '/vqr/result/$resultId': typeof AuthenticatedVqrResultResultIdRoute
   '/vqr/test/$testId': typeof AuthenticatedVqrTestTestIdRoute
@@ -148,8 +131,6 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/interview': typeof AuthenticatedInterviewRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
-  '/_authenticated/coding/$slug': typeof AuthenticatedCodingSlugRoute
-  '/_authenticated/coding/': typeof AuthenticatedCodingIndexRoute
   '/_authenticated/vqr/': typeof AuthenticatedVqrIndexRoute
   '/_authenticated/vqr/result/$resultId': typeof AuthenticatedVqrResultResultIdRoute
   '/_authenticated/vqr/test/$testId': typeof AuthenticatedVqrTestTestIdRoute
@@ -166,8 +147,6 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/interview'
     | '/profile'
-    | '/coding/$slug'
-    | '/coding/'
     | '/vqr/'
     | '/vqr/result/$resultId'
     | '/vqr/test/$testId'
@@ -182,8 +161,6 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/interview'
     | '/profile'
-    | '/coding/$slug'
-    | '/coding'
     | '/vqr'
     | '/vqr/result/$resultId'
     | '/vqr/test/$testId'
@@ -199,8 +176,6 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/interview'
     | '/_authenticated/profile'
-    | '/_authenticated/coding/$slug'
-    | '/_authenticated/coding/'
     | '/_authenticated/vqr/'
     | '/_authenticated/vqr/result/$resultId'
     | '/_authenticated/vqr/test/$testId'
@@ -286,20 +261,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProfileRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/coding/': {
-      id: '/_authenticated/coding/'
-      path: '/coding'
-      fullPath: '/coding/'
-      preLoaderRoute: typeof AuthenticatedCodingIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/coding/$slug': {
-      id: '/_authenticated/coding/$slug'
-      path: '/coding/$slug'
-      fullPath: '/coding/$slug'
-      preLoaderRoute: typeof AuthenticatedCodingSlugRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/vqr/': {
       id: '/_authenticated/vqr/'
       path: '/vqr'
@@ -330,8 +291,6 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedInterviewRoute: typeof AuthenticatedInterviewRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
-  AuthenticatedCodingSlugRoute: typeof AuthenticatedCodingSlugRoute
-  AuthenticatedCodingIndexRoute: typeof AuthenticatedCodingIndexRoute
   AuthenticatedVqrIndexRoute: typeof AuthenticatedVqrIndexRoute
   AuthenticatedVqrResultResultIdRoute: typeof AuthenticatedVqrResultResultIdRoute
   AuthenticatedVqrTestTestIdRoute: typeof AuthenticatedVqrTestTestIdRoute
@@ -343,8 +302,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedInterviewRoute: AuthenticatedInterviewRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
-  AuthenticatedCodingSlugRoute: AuthenticatedCodingSlugRoute,
-  AuthenticatedCodingIndexRoute: AuthenticatedCodingIndexRoute,
   AuthenticatedVqrIndexRoute: AuthenticatedVqrIndexRoute,
   AuthenticatedVqrResultResultIdRoute: AuthenticatedVqrResultResultIdRoute,
   AuthenticatedVqrTestTestIdRoute: AuthenticatedVqrTestTestIdRoute,

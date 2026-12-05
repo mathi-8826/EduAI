@@ -1,15 +1,15 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useAuth } from "@/components/AuthProvider";
-import { Brain, Code2, LineChart, Sparkles, Target, Trophy } from "lucide-react";
+import { Brain, LineChart, Sparkles, Target, Trophy } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "EduAI — AI-Powered Placement Preparation" },
-      { name: "description", content: "Master aptitude, coding, and interviews with AI-driven analytics, adaptive tests, and personalized learning paths built for placements." },
+      { name: "description", content: "Master aptitude and interviews with AI-driven analytics, adaptive tests, and personalized learning paths built for placements." },
       { property: "og:title", content: "EduAI — AI-Powered Placement Preparation" },
-      { property: "og:description", content: "VQR aptitude, coding practice, and AI interview prep — all in one placement-ready platform." },
+      { property: "og:description", content: "VQR aptitude and AI interview prep — all in one placement-ready platform." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -62,7 +62,7 @@ function Landing() {
             <span className="bg-gradient-primary bg-clip-text text-transparent">AI-powered prep</span>
           </h1>
           <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Adaptive aptitude tests, real coding challenges, and AI interview coaching — everything you need to crack placements, in one place.
+            Adaptive aptitude tests and AI interview coaching — everything you need to crack placements, in one place.
           </p>
           <div className="mt-10 flex items-center justify-center gap-3">
             <Link
@@ -87,7 +87,6 @@ function Landing() {
         <div className="grid md:grid-cols-3 gap-6">
           {[
             { icon: Brain, title: "VQR Aptitude", desc: "20-question timed tests across quant, reasoning, and verbal — with topic-wise analytics." },
-            { icon: Code2, title: "Coding Practice", desc: "LeetCode-style problems with Monaco editor and multi-language support." },
             { icon: Sparkles, title: "AI Interview Prep", desc: "Gemini generates role-specific questions and evaluates your answers instantly." },
             { icon: LineChart, title: "Progress Analytics", desc: "Weekly trends, accuracy graphs, and weakness detection to guide your prep." },
             { icon: Target, title: "Placement Readiness", desc: "A composite score that tracks how ready you are for real interviews." },
